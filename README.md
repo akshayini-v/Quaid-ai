@@ -1,3 +1,13 @@
+---
+title: Youth Fraud Shield
+emoji: 🛡️
+colorFrom: blue
+colorTo: indigo
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # Youth Fraud Shield
 
 > Got a job offer? Forward it first.

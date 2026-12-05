@@ -1,0 +1,10 @@
+**/node_modules
+**/.env
+**/.env.*
+**/data
+**/dist
+**/*.traineddata
+**/*.log
+.git
+docs
+youth-fraud-shield-ml
