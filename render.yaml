@@ -4,7 +4,7 @@ services:
   - type: web
     name: youth-fraud-shield-api
     runtime: node
-    plan: starter            # a persistent disk requires a paid plan
+    plan: free               # free plan: accounts reset when the service restarts
     rootDir: backend
     buildCommand: npm install
     startCommand: npm start
@@ -14,8 +14,6 @@ services:
         value: "24"          # node:sqlite needs Node 22.13 or newer
       - key: COOKIE_SECURE
         value: "true"
-      - key: AUTH_DB_PATH
-        value: /var/data/app.db
       - key: CORS_ORIGIN
         sync: false          # your Vercel address, e.g. https://quaid-ai.vercel.app
       - key: GEMINI_API_KEY
@@ -28,7 +26,3 @@ services:
         sync: false          # https://<render-address>/api/whatsapp/webhook
       - key: PUBLIC_WEB_URL
         sync: false          # optional, your Vercel address
-    disk:
-      name: fraud-shield-data
-      mountPath: /var/data
-      sizeGB: 1
