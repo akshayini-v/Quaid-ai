@@ -1,0 +1,34 @@
+# Render Blueprint: deploys the backend API from the backend/ folder.
+# Create the service with: Render dashboard > New > Blueprint > select this repository.
+services:
+  - type: web
+    name: youth-fraud-shield-api
+    runtime: node
+    plan: starter            # a persistent disk requires a paid plan
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"          # node:sqlite needs Node 22.13 or newer
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: AUTH_DB_PATH
+        value: /var/data/app.db
+      - key: CORS_ORIGIN
+        sync: false          # your Vercel address, e.g. https://quaid-ai.vercel.app
+      - key: GEMINI_API_KEY
+        sync: false          # optional
+      - key: TWILIO_ACCOUNT_SID
+        sync: false          # optional, for WhatsApp
+      - key: TWILIO_AUTH_TOKEN
+        sync: false          # optional, for WhatsApp
+      - key: PUBLIC_WEBHOOK_URL
+        sync: false          # https://<render-address>/api/whatsapp/webhook
+      - key: PUBLIC_WEB_URL
+        sync: false          # optional, your Vercel address
+    disk:
+      name: fraud-shield-data
+      mountPath: /var/data
+      sizeGB: 1
