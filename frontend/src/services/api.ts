@@ -89,7 +89,8 @@ const API_BASE = `${import.meta.env.VITE_API_BASE_URL ?? ''}/api`;
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   let response: Response;
   try {
-    response = await fetch(`${API_BASE}${path}`, init);
+    // credentials: 'include' sends the HttpOnly session cookie on every request.
+    response = await fetch(`${API_BASE}${path}`, { credentials: 'include', ...init });
   } catch {
     throw new ApiError(
       'We could not reach the Youth Fraud Shield server. Check your connection, or try again later.',
@@ -116,7 +117,22 @@ function postJson<T>(path: string, body: unknown): Promise<T> {
   });
 }
 
+export interface AuthUser {
+  email: string;
+  fullName?: string | null;
+}
+
 export const api = {
+  me: () => request<{ user: AuthUser }>('/auth/me'),
+
+  login: (email: string, password: string, rememberMe: boolean) =>
+    postJson<{ user: AuthUser }>('/auth/login', { email, password, rememberMe }),
+
+  register: (input: { fullName: string; email: string; password: string; acceptTerms: true }) =>
+    postJson<{ user: AuthUser }>('/auth/register', input),
+
+  logout: () => postJson<{ loggedOut: true }>('/auth/logout', {}),
+
   analyzeText: (text: string) => postJson<AnalysisResult>('/analyze/text', { text }),
 
   analyzeUrl: (url: string) => postJson<AnalysisResult>('/analyze/url', { url }),

@@ -225,3 +225,65 @@ See [docs/API.md](docs/API.md) for every endpoint, request shape and response fi
 ## Fictional data
 
 All companies, people, phone numbers and offers in the samples, the test dataset and the quiz are fictional. The emergency numbers are the official Indian cybercrime helpline **1930** and the portal **https://cybercrime.gov.in/**.
+
+---
+
+## Accounts and login
+
+- **Sign up:** http://localhost:5173/signup. Password rules: at least 8 characters with one letter and one number.
+- **Log in:** http://localhost:5173/login. A session lasts 7 days.
+- **Protected pages:** the offer checker (`/check`, which is also the dashboard after login), results and company checker. The other pages stay public.
+- **Log out:** the Log out button in the header. It ends the session on the server.
+
+How it works:
+- Passwords are stored only as bcrypt hashes. Plain-text passwords are never saved.
+- The session token is random, sent in an HttpOnly cookie, and only its SHA-256 hash is stored in the database.
+- Accounts and sessions are kept in SQLite (`AUTH_DB_PATH`, default `backend/data/app.db`). The database uses Node's built-in `node:sqlite`, so no separate database server is needed.
+- Login and registration are limited to 10 attempts per 15 minutes per IP.
+
+Set `COOKIE_SECURE=true` once the site is served over HTTPS.
+
+---
+
+## WhatsApp: step-by-step local test (Twilio Sandbox)
+
+### What you need
+- A Twilio account with the WhatsApp Sandbox enabled.
+- `TWILIO_ACCOUNT_SID` and `TWILIO_AUTH_TOKEN` from the Twilio console. Put them in `backend/.env`.
+- ngrok (https://ngrok.com), installed and signed in with your authtoken.
+
+### Steps
+1. **Start the backend** with the Twilio values in `backend/.env`:
+   ```powershell
+   cd "c:\Users\Akshayini.Akshayini_PC\OneDrive\Desktop\quad ai\backend"
+   npm run dev
+   ```
+2. **Open a public tunnel** to port 4000 in a second terminal:
+   ```powershell
+   ngrok http 4000
+   ```
+   Copy the `https://....ngrok-free.app` (or similar) address that ngrok shows.
+3. **Set the public webhook address** in `backend/.env` so the signature check uses the same URL Twilio calls:
+   ```
+   PUBLIC_WEBHOOK_URL=https://<your-ngrok-address>/api/whatsapp/webhook
+   ```
+   Then restart the backend (stop it and run `npm run dev` again).
+4. **Join the Sandbox:** in the Twilio console, open *Messaging → Try it out → Send a WhatsApp message*. From your phone, send the join code shown there to the Sandbox number.
+5. **Point Twilio at the webhook:** in the same Sandbox settings, set *"When a message comes in"* to `https://<your-ngrok-address>/api/whatsapp/webhook`, method **POST**. Save.
+6. **Send a test offer** from WhatsApp, for example: `Pay a registration fee of Rs 1,999 to confirm your internship seat.` You should get the formatted verdict reply.
+
+Only treat WhatsApp as connected after step 6 works on your phone.
+
+### If the credentials are missing
+The webhook returns `503` with a message saying the WhatsApp webhook is not configured. Use DEMO MODE instead: http://localhost:5173/whatsapp (it calls `POST /api/whatsapp/simulate`, which never sends a real WhatsApp message).
+
+---
+
+## Running the tests
+
+```powershell
+cd "c:\Users\Akshayini.Akshayini_PC\OneDrive\Desktop\quad ai\backend"
+npm test
+```
+
+The suite covers the rule engine, domains, quiz, the analysis API (including Gemini failure), the WhatsApp webhook (valid and invalid signatures, missing credentials, empty and unsupported messages), the ML integration, and accounts (registration, login, invalid password, logout, expired sessions, and password hashing).

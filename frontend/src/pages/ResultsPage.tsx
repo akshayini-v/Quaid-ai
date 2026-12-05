@@ -188,6 +188,7 @@ export default function ResultsPage() {
 
         <section className="surface p-6" aria-labelledby="company-heading">
           <h2 id="company-heading" className="text-lg font-semibold text-white">Company and domain</h2>
+          <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-muted">Verification status</p>
           <p className="mt-3 flex items-center gap-2 text-sm font-semibold text-risky">
             <AlertTriangle size={16} aria-hidden="true" /> {result.companyInfo.status}
           </p>

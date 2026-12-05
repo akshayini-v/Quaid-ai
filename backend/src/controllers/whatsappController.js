@@ -23,6 +23,9 @@ async function replyFor({ body, mediaUrl, mediaType }) {
   if (mediaUrl && mediaType?.startsWith('image/')) {
     return replyForScreenshot(mediaUrl);
   }
+  if (mediaUrl && !message) {
+    return 'Sorry, we can only read text messages and JPG or PNG screenshots. Please paste the offer text or send a screenshot.';
+  }
   if (!message) return HELP_TEXT;
   if (GREETINGS.has(message.toLowerCase())) return HELP_TEXT;
   if (message.length < 10) {

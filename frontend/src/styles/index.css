@@ -1,19 +1,22 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #0a1020;
-  --color-panel: #111a2e;
-  --color-panel-2: #16223b;
-  --color-line: #22304f;
-  --color-text: #e8eef8;
-  --color-muted: #9aa8c0;
-  --color-brand: #3b82f6;
-  --color-brand-600: #2563eb;
-  --color-brand-soft: #1e3a6e;
-  --color-scam: #f04438;
-  --color-risky: #f79009;
-  --color-safe: #2fbf71;
+  /* Youth Fraud Shield palette */
+  --color-ink: #07111f;          /* deep navy: page background */
+  --color-panel: #0d1b2a;        /* secondary navy: cards */
+  --color-panel-2: #132438;      /* raised surfaces */
+  --color-line: #1c2f47;         /* refined borders */
+  --color-text: #f5f8fc;         /* primary text */
+  --color-muted: #a7b4c5;        /* secondary text */
+  --color-brand: #2878ff;        /* electric blue: primary action */
+  --color-brand-600: #1d63e0;    /* hover */
+  --color-brand-light: #69a7ff;  /* light blue: highlights */
+  --color-brand-soft: #0f2a52;   /* tinted backgrounds */
+  --color-scam: #ef4444;
+  --color-risky: #f59e0b;
+  --color-safe: #22c55e;
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
@@ -26,6 +29,10 @@
     font-size: 1rem;
     line-height: 1.6;
   }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
   :focus-visible {
     outline: 2px solid var(--color-brand);
     outline-offset: 2px;
@@ -33,6 +40,15 @@
 }
 
 @layer components {
+  .bg-hero {
+    background: radial-gradient(60% 50% at 80% 0%, rgba(40, 120, 255, 0.16), transparent 70%), linear-gradient(180deg, #0d1b2a 0%, #07111f 100%);
+  }
+  .text-gradient {
+    background: linear-gradient(90deg, #f5f8fc 0%, #69a7ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
   .surface {
     @apply rounded-2xl border border-line bg-panel shadow-[0_8px_30px_rgba(0,0,0,0.25)];
   }
@@ -48,6 +64,12 @@
   .eyebrow {
     @apply text-sm font-semibold uppercase tracking-wider text-brand;
   }
+}
+
+@keyframes scan {
+  0%, 100% { transform: translateY(0); opacity: 0; }
+  10%, 90% { opacity: 1; }
+  50% { transform: translateY(12rem); }
 }
 
 @media (prefers-reduced-motion: reduce) {

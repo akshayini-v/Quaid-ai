@@ -8,6 +8,9 @@ import analyzeRoutes from './routes/analyzeRoutes.js';
 import companyRoutes from './routes/companyRoutes.js';
 import quizRoutes from './routes/quizRoutes.js';
 import whatsappRoutes from './routes/whatsappRoutes.js';
+import authRoutes from './routes/authRoutes.js';
+import cookieParser from 'cookie-parser';
+import { attachUser } from './auth/authMiddleware.js';
 
 const DEFAULT_ORIGINS = ['http://localhost:5173', 'http://127.0.0.1:5173'];
 
@@ -22,10 +25,13 @@ export function createApp() {
     .filter(Boolean);
 
   app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
-  app.use(cors({ origin: origins, methods: ['GET', 'POST'] }));
+  app.use(cors({ origin: origins, methods: ['GET', 'POST'], credentials: true }));
   app.use(express.json({ limit: '100kb' }));
+  app.use(cookieParser());
   app.use('/api', apiLimiter);
+  app.use(attachUser);
 
+  app.use('/api/auth', authRoutes);
   app.use('/api/health', healthRoutes);
   app.use('/api/analyze', analyzeRoutes);
   app.use('/api/company', companyRoutes);

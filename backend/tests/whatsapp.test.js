@@ -63,11 +63,13 @@ test('a valid signed fake internship with a registration fee gets a SCAM reply i
   assert.match(res.text, /<Response>/);
   assert.match(res.text, /YOUTH FRAUD SHIELD/);
   assert.match(res.text, /Verdict: SCAM/);
-  assert.match(res.text, /Why\?/);
+  assert.match(res.text, /Why we flagged it:/);
   assert.match(res.text, /1\. /);
-  assert.match(res.text, /What to do:/);
+  assert.match(res.text, /Recommended action:/);
   assert.match(res.text, /If you already lost money, call 1930\./);
-  assert.match(res.text, /Company check: NOT_VERIFIED/);
+  assert.match(res.text, /Company verification: NOT VERIFIED/);
+  assert.match(res.text, /Risk: HIGH/);
+  assert.match(res.text, /Cybercrime helpline: 1930/);
   assert.match(res.text, /Forward this warning to friends/);
 });
 

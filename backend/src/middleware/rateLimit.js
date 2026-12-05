@@ -20,3 +20,12 @@ export const analysisLimiter = rateLimit({
   legacyHeaders: false,
   handler: (req, res) => res.status(429).json(jsonResponse('Too many analysis requests. Please wait a minute and try again.')),
 });
+
+/** Stricter limit for login and registration, to slow down password guessing. */
+export const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: Number(process.env.AUTH_RATE_LIMIT_PER_15MIN) || 10,
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  handler: (req, res) => res.status(429).json(jsonResponse('Too many login attempts. Please wait 15 minutes and try again.')),
+});

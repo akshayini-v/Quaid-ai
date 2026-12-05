@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { normaliseEmail, passwordProblem } from '../auth/authService.js';
 
 export const MAX_TEXT_CHARS = 10000;
 
@@ -85,4 +86,36 @@ export const quizSubmitSchema = z.object({
 
 export const simulateSchema = z.object({
   message: z.string({ error: 'Type a message to test.' }).trim().min(1, 'Type a message to test.').max(6000),
+});
+
+const emailField = z
+  .string({ error: 'Enter your email address.' })
+  .trim()
+  .min(1, 'Enter your email address.')
+  .max(254, 'That email address is too long.')
+  .transform((v) => normaliseEmail(v))
+  .refine((v) => EMAIL_RE.test(v), 'Enter a valid email address.');
+
+export const registerSchema = z.object({
+  fullName: z
+    .string({ error: 'Enter your full name.' })
+    .trim()
+    .min(2, 'Enter your full name.')
+    .max(80, 'Your name is too long (80 characters maximum).'),
+  email: emailField,
+  password: z
+    .string({ error: 'Enter a password.' })
+    .min(1, 'Enter a password.')
+    .max(200, 'That password is too long.')
+    .superRefine((value, ctx) => {
+      const problem = passwordProblem(value);
+      if (problem) ctx.addIssue({ code: 'custom', message: problem });
+    }),
+  acceptTerms: z.literal(true, { error: 'Please accept the terms to create an account.' }),
+});
+
+export const loginSchema = z.object({
+  email: emailField,
+  password: z.string({ error: 'Enter your password.' }).min(1, 'Enter your password.').max(200),
+  rememberMe: z.boolean().optional().default(false),
 });
