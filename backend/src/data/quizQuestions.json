@@ -1,0 +1,90 @@
+{
+  "version": "1.0.0",
+  "note": "All companies, people and contact details are fictional. Add new questions to this list; the quiz picks five at random per round. Keep 'isFake' accurate, and keep 'redFlags' as plain English.",
+  "questions": [
+    {
+      "id": "q01",
+      "offer": "Subject: Internship Selected - Data Analyst (Remote)\n\nDear Candidate,\nCongratulations! You are selected for our 3-month remote internship at NovaLeaf Analytics Pvt Ltd. Please pay a one-time registration fee of Rs 1,999 to confirm your seat. The amount is refundable after your first salary.\n\nRegards,\nHR Team",
+      "isFake": true,
+      "redFlags": ["Asks for a registration fee before the job starts.", "The fee is 'refundable after salary', a common promise used to make payment look safe.", "Generic greeting 'Dear Candidate'."],
+      "explanation": "Genuine employers never ask candidates to pay a registration fee. The refund promise is a trick."
+    },
+    {
+      "id": "q02",
+      "offer": "Hi! We are hiring Customer Support Executives. Salary Rs 22,000 per month, Monday to Friday, 9:30 AM to 6 PM, office in Pune. Apply on our careers page at brightpath-tech.example/careers. Interview will be a 20-minute video call.",
+      "isFake": false,
+      "redFlags": [],
+      "explanation": "A clear role, realistic pay, a normal work schedule, a named location and a proper interview step. It still needs a check on the company's official website before you apply."
+    },
+    {
+      "id": "q03",
+      "offer": "Work from home and earn Rs 3,000 per day by liking YouTube videos. No experience needed. Join our Telegram group @earnfastindia and start today. Deposit Rs 500 to activate your account.",
+      "isFake": true,
+      "redFlags": ["Pays money for liking videos.", "Asks for a deposit to activate the account.", "Communication is only on Telegram."],
+      "explanation": "Like-and-earn schemes pay small amounts first to build trust, then ask for deposits."
+    },
+    {
+      "id": "q04",
+      "offer": "Dear applicant, thank you for applying to Ridgeway Logistics Pvt Ltd. Your application for the Warehouse Trainee role has been received. Our team will review it and call shortlisted candidates for an interview next week. Regards, Talent Acquisition, ridgeway-logistics.com",
+      "isFake": false,
+      "redFlags": [],
+      "explanation": "A normal acknowledgement with a company name, a named process and a company domain. Nothing asks for money or personal documents."
+    },
+    {
+      "id": "q05",
+      "offer": "You are selected directly, no interview required. Your laptop will be delivered after you pay a security deposit of Rs 8,500 to our account. Salary Rs 60,000 per month guaranteed. Reply on WhatsApp only.",
+      "isFake": true,
+      "redFlags": ["Laptop deposit requested before joining.", "Guaranteed high salary with no interview.", "Communication only on WhatsApp."],
+      "explanation": "Laptop deposits, guaranteed pay and WhatsApp-only hiring together are a strong scam pattern."
+    },
+    {
+      "id": "q06",
+      "offer": "Summer Internship 2027 - Software Testing, Stillwater Labs Pvt Ltd. Eligibility: final year B.Tech or MCA students. Selection: online aptitude test, then technical interview. Stipend: Rs 15,000 per month. Apply through the official portal before the deadline. Registration is free.",
+      "isFake": false,
+      "redFlags": [],
+      "explanation": "The word 'registration' appears here, but in a harmless context: the message says registration is free and explains a real selection process."
+    },
+    {
+      "id": "q07",
+      "offer": "Congratulations!!! Your profile has been shortlisted by our HR manager for the Digital Marketing Intern role. To complete onboarding, please share your Aadhaar card, PAN card and the OTP you receive on your phone.",
+      "isFake": true,
+      "redFlags": ["Asks for an OTP, which no employer needs.", "Asks for Aadhaar and PAN in the first chat.", "Excessive exclamation marks."],
+      "explanation": "An OTP is a private login code. Sharing it lets a stranger take control of your accounts."
+    },
+    {
+      "id": "q08",
+      "offer": "Hello, we are Hallmark Systems Solutions. Our Junior Developer role pays Rs 35,000 per month. Please send your resume to careers@hallmark-systems.example. Final round is a technical interview at our Bengaluru office.",
+      "isFake": false,
+      "redFlags": [],
+      "explanation": "A company name, a company domain, a realistic salary and a stated interview process. The example still needs independent verification."
+    },
+    {
+      "id": "q09",
+      "offer": "Make Rs 5,000 per hour from home with zero skills! Our agency guarantees your income. Pay a processing fee of Rs 999 to join. Limited seats, only 3 left today. Message us now.",
+      "isFake": true,
+      "redFlags": ["Processing fee before joining.", "Guaranteed income.", "Artificial pressure with limited seats."],
+      "explanation": "Unrealistic hourly pay, a guaranteed income promise and a fee together make this a clear scam."
+    },
+    {
+      "id": "q10",
+      "offer": "Hi Riya, following your interview on Tuesday, we would like to offer you the Associate Engineer position at Tessellate Software Pvt Ltd. Please reply to this email by Friday with your acceptance. HR will send the joining kit details and a signed offer letter from our domain.",
+      "isFake": false,
+      "redFlags": [],
+      "explanation": "The offer follows an interview, names a company, uses a company email and asks for acceptance without any payment."
+    },
+    {
+      "id": "q11",
+      "offer": "Urgent requirement! Data Entry Operator, work from home. Pay Rs 1,500 as a training fee and get your user ID. Salary after 15 days. Contact us only on WhatsApp: 9XXXXXXXXX.",
+      "isFake": true,
+      "redFlags": ["Training fee to get a user ID.", "Pay-after-15-days promise is a pressure tactic.", "WhatsApp-only contact."],
+      "explanation": "Training fees for data entry work are a classic fake job pattern."
+    },
+    {
+      "id": "q12",
+      "offer": "Campus recruitment drive at Meridian Health Tech, Chennai campus, 14 December. Shortlisted students will receive an official offer letter from meridianhealth.example after the final round. There is no fee at any stage of the process.",
+      "isFake": false,
+      "redFlags": [],
+      "explanation": "Campus drive details, a clear process and an explicit 'no fee at any stage' statement. No payment or sensitive information is requested."
+    }
+  ]
+}

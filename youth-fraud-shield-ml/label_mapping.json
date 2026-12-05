@@ -1,0 +1,18 @@
+{
+  "classes": [
+    "LEGITIMATE",
+    "SUSPICIOUS",
+    "FRAUDULENT"
+  ],
+  "dataset_to_target": {
+    "legitimate": "LEGITIMATE",
+    "suspicious": "SUSPICIOUS",
+    "fraudulent": "FRAUDULENT"
+  },
+  "index_to_label": {
+    "0": "FRAUDULENT",
+    "1": "LEGITIMATE",
+    "2": "SUSPICIOUS"
+  },
+  "note": "Labels come from the dataset as provided. SUSPICIOUS includes rule-augmented synthetic rows, so treat it as a weaker class."
+}

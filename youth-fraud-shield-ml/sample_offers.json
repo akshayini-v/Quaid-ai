@@ -1,0 +1,10 @@
+{
+  "_note": "Five fictional internship offers for manual testing. Companies and contacts are invented. 'expected_by_rules' is what the Node rule engine says; the ML model's output may differ and is only one signal.",
+  "offers": [
+    { "id": "S1", "expected_by_rules": "SCAM", "text": "Congratulations! You are selected for our Data Analyst internship at NovaLeaf Analytics Pvt Ltd. Pay a one-time registration fee of Rs 1,999 to confirm your seat. The amount is refundable after your first salary." },
+    { "id": "S2", "expected_by_rules": "SCAM", "text": "Work from home as a data entry operator. Your laptop will be dispatched after a laptop deposit of Rs 12,000. Pay the amount to our UPI ID once you accept this offer." },
+    { "id": "S3", "expected_by_rules": "RISKY", "text": "Hi, I am Priya from HR at Northwind Traders. We are hiring interns. Please send your resume to northwind.hr.recruit@gmail.com. The interview will be a video call with our team." },
+    { "id": "S4", "expected_by_rules": "SAFE-LOOKING", "text": "Summer Internship 2027 - Software Testing, Stillwater Labs Pvt Ltd. Selection: online aptitude test, then technical interview. Stipend Rs 15,000 per month. Registration is free and you apply on our official portal." },
+    { "id": "S5", "expected_by_rules": "SAFE-LOOKING", "text": "Hello, we are Hallmark Systems Solutions. Our Junior Developer internship is open for final year students. Please send your resume to careers@hallmark-systems.example. The final round is a technical interview at our Bengaluru office." }
+  ]
+}

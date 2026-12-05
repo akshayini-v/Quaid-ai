@@ -1,0 +1,181 @@
+{
+  "dataset": "agnialf/Internship-Job-Scam-Dataset",
+  "seed": 42,
+  "rows_raw": 900,
+  "rows_after_cleaning": 894,
+  "split": {
+    "train": 715,
+    "test": 179,
+    "stratified": true,
+    "test_size": 0.2
+  },
+  "cross_validation_train_only": {
+    "A_tfidf_logistic_regression": {
+      "cv_accuracy_mean": 0.7832,
+      "cv_f1_macro_mean": 0.7775,
+      "cv_f1_macro_std": 0.0363
+    },
+    "B_tfidf_linear_svm": {
+      "cv_accuracy_mean": 0.7944,
+      "cv_f1_macro_mean": 0.7897,
+      "cv_f1_macro_std": 0.0366
+    }
+  },
+  "test_results": {
+    "A_tfidf_logistic_regression": {
+      "accuracy": 0.8101,
+      "macro_f1": 0.8103,
+      "per_class": {
+        "LEGITIMATE": {
+          "precision": 0.7246,
+          "recall": 0.8333,
+          "f1": 0.7752
+        },
+        "SUSPICIOUS": {
+          "precision": 0.8431,
+          "recall": 0.7288,
+          "f1": 0.7818
+        },
+        "FRAUDULENT": {
+          "precision": 0.8814,
+          "recall": 0.8667,
+          "f1": 0.8739
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "LEGITIMATE",
+          "SUSPICIOUS",
+          "FRAUDULENT"
+        ],
+        "matrix": [
+          [
+            50,
+            6,
+            4
+          ],
+          [
+            13,
+            43,
+            3
+          ],
+          [
+            6,
+            2,
+            52
+          ]
+        ]
+      }
+    },
+    "B_tfidf_linear_svm": {
+      "accuracy": 0.8101,
+      "macro_f1": 0.8104,
+      "per_class": {
+        "LEGITIMATE": {
+          "precision": 0.7246,
+          "recall": 0.8333,
+          "f1": 0.7752
+        },
+        "SUSPICIOUS": {
+          "precision": 0.8269,
+          "recall": 0.7288,
+          "f1": 0.7748
+        },
+        "FRAUDULENT": {
+          "precision": 0.8966,
+          "recall": 0.8667,
+          "f1": 0.8814
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "LEGITIMATE",
+          "SUSPICIOUS",
+          "FRAUDULENT"
+        ],
+        "matrix": [
+          [
+            50,
+            7,
+            3
+          ],
+          [
+            13,
+            43,
+            3
+          ],
+          [
+            6,
+            2,
+            52
+          ]
+        ]
+      }
+    }
+  },
+  "selected_model": "B_tfidf_linear_svm",
+  "false_positive_examples": [
+    {
+      "title": "Customer Service Representative",
+      "actual": "LEGITIMATE",
+      "predicted": "FRAUDULENT",
+      "snippet": "Title: Customer Service Representative Location: US, IL, Chicago Department: customer service Salary Range: 25000-35000 Company Profile: Since 2005, Allied Secured Benefits, a leading financial planning and insurance bro"
+    },
+    {
+      "title": "cnc operator trainee",
+      "actual": "LEGITIMATE",
+      "predicted": "FRAUDULENT",
+      "snippet": "Title: cnc operator trainee Location: GR, I, kalivia thorikou Salary Range: 0-0 Description: We are looking for a CNC programmer/operator that can fully facilitate our manufacturing process, uphold quality and safety sta"
+    },
+    {
+      "title": "Executive Assistant",
+      "actual": "LEGITIMATE",
+      "predicted": "FRAUDULENT",
+      "snippet": "Title: Executive Assistant Location: US, CA, Claremont Description: We are currently seeking an Executive Assistant with a professional background and direct experience supporting a senior level company executive. We are"
+    }
+  ],
+  "false_negative_examples": [
+    {
+      "title": "Junior Project Manager",
+      "actual": "FRAUDULENT",
+      "predicted": "LEGITIMATE",
+      "snippet": "Title: Junior Project Manager Location: ES, CT, Barcelona Description: Descripci\u00f3n de prueba Requirements: Descripci\u00f3n de prueba Benefits: Descripci\u00f3n de prueba Employment Type: Full-time Required Experience: Mid-Senior "
+    },
+    {
+      "title": "Urgent Requirement For The Position Technical Lead - Rhomobile Technical Mobility Lead Developer",
+      "actual": "FRAUDULENT",
+      "predicted": "LEGITIMATE",
+      "snippet": "Title: Urgent Requirement For The Position Technical Lead - Rhomobile Technical Mobility Lead Developer Location: US, CA, Salary Range: 55-65 Description: 1. Technical Lead - Rhomobile Technical Mobility Lead Developer N"
+    },
+    {
+      "title": "JOB VACANCIES AT MONTCALM LUXURY HOTEL LONDON.",
+      "actual": "FRAUDULENT",
+      "predicted": "LEGITIMATE",
+      "snippet": "Title: JOB VACANCIES AT MONTCALM LUXURY HOTEL LONDON. Location: GB, EAW, London Salary Range: 2500-3500 Company Profile: Welcome To The Montcalm... A Luxury Hotel Located At Top Of Park Lane, Marble Arch, LondonThe newes"
+    },
+    {
+      "title": "Technology Consultant - Outside Sales",
+      "actual": "FRAUDULENT",
+      "predicted": "LEGITIMATE",
+      "snippet": "Title: Technology Consultant - Outside Sales Location: US, OH, Description: Apply below using link#URL_00962c0bdac3ecf40b2931cbb6493290c8712818f9b055eb964210d5ecab508a#SkyNet Managed Technology Services, a leading IT con"
+    },
+    {
+      "title": "Job for freelancer working in Saudi Arabia",
+      "actual": "FRAUDULENT",
+      "predicted": "LEGITIMATE",
+      "snippet": "Title: Job for freelancer working in Saudi Arabia Location: SA, 01, Murabba Riyadh Department: IT Administrator / Developer Description: Hundreds of Freelance Jobs available every month for freelance designers, developer"
+    }
+  ],
+  "false_positive_count": 3,
+  "false_negative_count": 6,
+  "limitations": [
+    "The dataset is small (about 900 rows) and synthetic in part. Results will not transfer to real job portals without more data.",
+    "76 SUSPICIOUS rows are rule-augmented variants with repeated company text, so the model may learn template wording.",
+    "This is a probability-style text classifier. It is not verified evidence of fraud and does not check any company.",
+    "Accuracy alone is not used to choose the model, because the test set is small."
+  ],
+  "test_limitations_counts": {
+    "test_rows_augmented_suspicious": 9,
+    "test_rows_total": 179
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "_note": "Small reference list maintained in this repository. It is used only for look-alike spelling and official-domain comparison. It is NOT a live verification source, so a match or mismatch is a signal to check, not proof about any company.",
+  "freeEmailProviders": [
+    "gmail.com",
+    "googlemail.com",
+    "yahoo.com",
+    "yahoo.co.in",
+    "yahoo.in",
+    "hotmail.com",
+    "outlook.com",
+    "live.com",
+    "rediffmail.com",
+    "ymail.com",
+    "protonmail.com",
+    "aol.com"
+  ],
+  "brands": [
+    { "name": "Amazon", "token": "amazon", "officialDomains": ["amazon.com", "amazon.in", "amazon.jobs"] },
+    { "name": "Google", "token": "google", "officialDomains": ["google.com", "google.co.in", "careers.google.com"] },
+    { "name": "Microsoft", "token": "microsoft", "officialDomains": ["microsoft.com"] },
+    { "name": "Infosys", "token": "infosys", "officialDomains": ["infosys.com"] },
+    { "name": "TCS", "token": "tcs", "officialDomains": ["tcs.com"] },
+    { "name": "Wipro", "token": "wipro", "officialDomains": ["wipro.com"] },
+    { "name": "Accenture", "token": "accenture", "officialDomains": ["accenture.com"] },
+    { "name": "Flipkart", "token": "flipkart", "officialDomains": ["flipkart.com"] }
+  ]
+}

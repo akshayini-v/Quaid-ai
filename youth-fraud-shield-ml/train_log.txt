@@ -1,0 +1,53 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Repo card metadata block was not found. Setting CardData to empty.
+Matplotlib is building the font cache; this may take a moment.
+Splits: ['train']
+Rows: 900
+Columns: ['id', 'source_job_id', 'title', 'location', 'text', 'label', 'risk_level', 'red_flags', 'source_dataset', 'source_type', 'original_fraudulent', 'internship_related']
+label
+fraudulent    300
+suspicious    300
+legitimate    300
+Name: count, dtype: int64
+Missing text: 0 | missing label: 0
+Blank text: 0
+Exact duplicate texts: 6
+Rows after cleaning: 894
+target
+LEGITIMATE    300
+FRAUDULENT    299
+SUSPICIOUS    295
+Name: count, dtype: int64
+Train: 715 Test: 179
+A_tfidf_logistic_regression {'cv_accuracy_mean': 0.7832, 'cv_f1_macro_mean': 0.7775, 'cv_f1_macro_std': 0.0363}
+B_tfidf_linear_svm {'cv_accuracy_mean': 0.7944, 'cv_f1_macro_mean': 0.7897, 'cv_f1_macro_std': 0.0366}
+
+A_tfidf_logistic_regression
+              precision    recall  f1-score   support
+
+  LEGITIMATE       0.72      0.83      0.78        60
+  SUSPICIOUS       0.84      0.73      0.78        59
+  FRAUDULENT       0.88      0.87      0.87        60
+
+    accuracy                           0.81       179
+   macro avg       0.82      0.81      0.81       179
+weighted avg       0.82      0.81      0.81       179
+
+
+B_tfidf_linear_svm
+              precision    recall  f1-score   support
+
+  LEGITIMATE       0.72      0.83      0.78        60
+  SUSPICIOUS       0.83      0.73      0.77        59
+  FRAUDULENT       0.90      0.87      0.88        60
+
+    accuracy                           0.81       179
+   macro avg       0.82      0.81      0.81       179
+weighted avg       0.82      0.81      0.81       179
+
+Selected model: B_tfidf_linear_svm
+False positives (legitimate flagged as fraudulent): 3
+False negatives (fraudulent called legitimate): 6
+{'test_rows_augmented_suspicious': 9, 'test_rows_total': 179}
+Saved confusion_matrix.png
+Saved fraud_model.joblib, tfidf_vectorizer.joblib, label_mapping.json, evaluation_report.json

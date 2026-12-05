@@ -1,0 +1,30 @@
+{
+  "name": "youth-fraud-shield-backend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "src/server.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "node --test tests/ruleEngine.test.js tests/domainService.test.js tests/quiz.test.js tests/api.test.js tests/whatsapp.test.js tests/mlIntegration.test.js",
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@google/genai": "^3.7.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.0",
+    "multer": "^2.5.0",
+    "tesseract.js": "^7.0.0",
+    "twilio": "^6.4.0",
+    "zod": "^4.6.7"
+  }
+}

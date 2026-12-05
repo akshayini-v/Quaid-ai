@@ -1,0 +1,265 @@
+{
+  "version": "1.0.0",
+  "description": "Context-aware rules for fake job and internship offers. Rule types: pattern (any trigger matches), proximity (a trigger must have a mustAlsoMatch hit within `window` characters), absence (trigger matches and no `unless` pattern appears anywhere). Any `suppressIf` pattern found within 60 characters of a trigger cancels that hit, so harmless wording such as 'registration is free' is not flagged.",
+  "rules": [
+    {
+      "id": "PAY-001",
+      "category": "payment_request",
+      "severity": "critical",
+      "type": "proximity",
+      "trigger": "\\b(registration|training|processing|security|laptop|interview|joining|onboarding|kit|verification|background[- ]check|id[- ]card|uniform|placement|refundable)\\s+(fee|fees|deposit|charge|charges|amount|payment)\\b",
+      "mustAlsoMatch": "\\b(pay|paying|send|sending|transfer|deposit|submit|upi|make a payment|bank transfer|gpay|phonepe|paytm|google pay)\\b",
+      "window": 150,
+      "suppressIf": "\\b(no|not|never|without|free of (cost|charge))\\b[^.]{0,30}\\b(fee|fees|deposit|charge|charges|payment)\\b|\\b(never|do not|don't|we do not|we don't)\\s+(ask|charge|collect|take)\\b",
+      "redFlag": "The recruiter requests a {evidence}.",
+      "explanation": "Legitimate employers do not ask candidates to pay a registration, training, interview or laptop deposit.",
+      "recommendedAction": "Do not pay. Visit the company's official careers website yourself and check the opportunity there."
+    },
+    {
+      "id": "PAY-002",
+      "category": "payment_request",
+      "severity": "critical",
+      "type": "pattern",
+      "trigger": "\\b(pay|send|transfer|deposit)\\s+(₹|rs\\.?|inr)?\\s*[\\d,]{2,}\\b[^.]{0,40}\\b(to|for)\\s+(join|secure|confirm|book|reserve|get|start|activate|unlock)\\b",
+      "suppressIf": "\\b(never|do not|don't)\\s+(pay|send|transfer)\\b",
+      "redFlag": "The message asks you to pay or deposit money to secure, activate or unlock the job.",
+      "explanation": "Paying money to 'confirm', 'secure' or 'unlock' a job is a common fraud pattern.",
+      "recommendedAction": "Do not pay anything. Stop replying to this contact."
+    },
+    {
+      "id": "PAY-003",
+      "category": "payment_request",
+      "severity": "high",
+      "type": "pattern",
+      "trigger": "\\b(fee|amount|deposit|money|payment)\\s+(will be|is|shall be|would be)\\s+(refunded|returned|reimbursed)\\s+(after|with|on|once)\\s+(joining|salary|your first|the first)\\b",
+      "redFlag": "The message promises that the money you pay will be refunded after you join.",
+      "explanation": "Promises of a refund after joining are used to make an upfront payment look safe. Genuine employers do not collect such payments.",
+      "recommendedAction": "Do not send the money, even if a refund is promised."
+    },
+    {
+      "id": "SAL-001",
+      "category": "unrealistic_salary",
+      "severity": "high",
+      "type": "pattern",
+      "trigger": "\\b(earn|make|get|receive)\\b[^.]{0,20}(₹|rs\\.?|inr)?\\s*[\\d,]{3,}\\s*(per|a|every)\\s*(day|hour|hr)\\b",
+      "suppressIf": "\\b(not|no)\\s+(guarantee|guaranteed)\\b",
+      "redFlag": "The message promises unusually high pay for short daily or hourly work.",
+      "explanation": "Very high pay per hour or per day for simple work is a typical lure in fake job offers.",
+      "recommendedAction": "Compare the pay with the company's official job listing. Treat promises of quick money with caution."
+    },
+    {
+      "id": "SAL-002",
+      "category": "unrealistic_salary",
+      "severity": "medium",
+      "type": "pattern",
+      "trigger": "\\b(no experience|no skills|no qualification|anyone can (apply|do|join))\\b[^.]{0,80}\\b(lakh|lakhs|crore)\\b",
+      "redFlag": "The message promises a very high salary with no experience needed.",
+      "explanation": "Large salaries with no skills or experience required do not match normal entry-level hiring.",
+      "recommendedAction": "Check the salary range on the company's official careers page or job portal."
+    },
+    {
+      "id": "SAL-003",
+      "category": "unrealistic_salary",
+      "severity": "high",
+      "type": "pattern",
+      "trigger": "\\b(guaranteed|assured|100%\\s+guaranteed)\\s+(income|salary|earnings|returns|profit)\\b",
+      "suppressIf": "\\b(no|not|cannot|can't|do not|don't)\\s+(guarantee|guaranteed|promise)\\b",
+      "redFlag": "The message guarantees an income.",
+      "explanation": "No honest employer can guarantee income from a job or internship.",
+      "recommendedAction": "Do not trust guaranteed income claims. Verify the role on the official company website."
+    },
+    {
+      "id": "REC-001",
+      "category": "recruitment_irregularity",
+      "severity": "high",
+      "type": "pattern",
+      "trigger": "\\b(directly selected|direct selection|selected without (an? )?(interview|test|screening)|no interview (is )?(needed|required)|without (any )?(an? )?interview)\\b",
+      "suppressIf": "\\b(no|not)\\s+(guarantee|guaranteed)\\b",
+      "redFlag": "The candidate is selected without any interview or test.",
+      "explanation": "Direct selection without any interview or assessment is a sign of a fake recruitment process.",
+      "recommendedAction": "Ask for a formal interview through the company's official channel before accepting anything."
+    },
+    {
+      "id": "REC-002",
+      "category": "recruitment_irregularity",
+      "severity": "high",
+      "type": "pattern",
+      "trigger": "\\bguaranteed\\s+(job|jobs|employment|placement|internship|selection|offer)\\b",
+      "suppressIf": "\\b(no|not|cannot|can't|do not|don't)\\s+(guarantee|guaranteed|promise)\\b|\\b(assistance|support|help)\\b",
+      "redFlag": "The message guarantees a job.",
+      "explanation": "Genuine recruiters do not guarantee employment before a proper selection process.",
+      "recommendedAction": "Treat guaranteed-job promises as a warning sign and verify the company independently."
+    },
+    {
+      "id": "REC-003",
+      "category": "recruitment_irregularity",
+      "severity": "low",
+      "type": "absence",
+      "trigger": "\\b(offer letter|internship offer|job offer|you (have been |are )?(selected|shortlisted)|congratulations)\\b",
+      "unless": "\\b(pvt|private limited|ltd|limited|llp|inc|technologies|solutions|systems|consulting|corporation|corp|regards|sincerely|hr manager|talent acquisition|recruiter)\\b|https?://|www\\.|(?<![@\\w.-])[a-z0-9-]+\\.(co\\.in|com|in|org|net|io|jobs|tech|example|ai)\\b",
+      "redFlag": "The message does not name a company, website or recruiter clearly.",
+      "explanation": "Offers without a clear company name, website or named recruiter are harder to verify.",
+      "recommendedAction": "Ask for the company's full legal name, address and website, then check them yourself."
+    },
+    {
+      "id": "COM-001",
+      "category": "suspicious_communication",
+      "severity": "medium",
+      "type": "proximity",
+      "trigger": "[a-z0-9._%+-]+@(gmail|yahoo|hotmail|outlook|rediffmail|ymail|protonmail)\\.(com|in|co\\.in)",
+      "mustAlsoMatch": "\\b(hr|recruit\\w*|offer|interview|hiring|joining|internship|candidate|position|vacancy)\\b",
+      "window": 400,
+      "redFlag": "The recruiter writes from a free email address ({evidence}).",
+      "explanation": "Companies usually send offers from their own domain. Free email accounts can be created by anyone.",
+      "recommendedAction": "Confirm the recruiter's identity using the company's official website or phone number."
+    },
+    {
+      "id": "COM-002",
+      "category": "suspicious_communication",
+      "severity": "high",
+      "type": "proximity",
+      "trigger": "\\btelegram\\b",
+      "mustAlsoMatch": "\\b(only|exclusively|contact (us|me|hr)|dm me|message (me|us|hr)|chat with (me|hr))\\b",
+      "window": 100,
+      "redFlag": "All communication is pushed to Telegram.",
+      "explanation": "Recruitment that happens only on Telegram leaves no official record and is a common scam channel.",
+      "recommendedAction": "Insist on email communication from the company's official domain."
+    },
+    {
+      "id": "COM-003",
+      "category": "suspicious_communication",
+      "severity": "high",
+      "type": "proximity",
+      "trigger": "\\bwhats\\s?app\\b",
+      "mustAlsoMatch": "\\b(only|exclusively|contact (us|me|hr)|message (me|us|hr)|no email)\\b",
+      "window": 100,
+      "redFlag": "HR communication is limited to WhatsApp.",
+      "explanation": "Companies normally use official email for offers and HR documents. WhatsApp-only hiring is a warning sign.",
+      "recommendedAction": "Ask for an official offer letter by email from the company domain."
+    },
+    {
+      "id": "COM-004",
+      "category": "suspicious_communication",
+      "severity": "low",
+      "type": "proximity",
+      "trigger": "(\\+91[\\s-]?)?\\b[6-9]\\d{9}\\b",
+      "mustAlsoMatch": "\\b(call|contact|whatsapp|phone|reach)\\b",
+      "window": 60,
+      "redFlag": "The recruiter asks you to contact a personal phone number.",
+      "explanation": "A mobile number alone is not proof of anything. Check that it belongs to the company.",
+      "recommendedAction": "Find the company's phone number on its official website and call that number instead."
+    },
+    {
+      "id": "PRE-001",
+      "category": "pressure_tactic",
+      "severity": "medium",
+      "type": "pattern",
+      "trigger": "\\b(pay|register|confirm|respond|reply|join|deposit|submit|send)\\b[^.]{0,30}\\b(immediately|right now|urgently|today only)\\b|\\bwithin\\s+\\d+\\s*(hours?|hrs?|minutes?|mins?)\\b",
+      "redFlag": "The message pushes you to act within hours.",
+      "explanation": "Urgent deadlines of a few hours stop people from checking the offer.",
+      "recommendedAction": "Take your time. A real employer will accept a verification step."
+    },
+    {
+      "id": "PRE-002",
+      "category": "pressure_tactic",
+      "severity": "medium",
+      "type": "pattern",
+      "trigger": "\\blimited seats?\\b|\\b(only|last)\\s+\\d+\\s+(seats?|slots?|spots?|openings?|positions?)\\s+(left|remaining|available)\\b|\\boffer (will )?expire|\\bseats are filling fast\\b",
+      "redFlag": "The message claims limited seats or an expiring offer.",
+      "explanation": "Artificial scarcity is used to rush people into paying or sharing details.",
+      "recommendedAction": "Verify the opening on the company's official careers page before responding."
+    },
+    {
+      "id": "PRE-003",
+      "category": "pressure_tactic",
+      "severity": "medium",
+      "type": "pattern",
+      "trigger": "\\b(lose|miss|forfeit)\\s+(this|the|your)\\s+(job|opportunity|offer|position|chance)\\b",
+      "redFlag": "The message threatens that you will lose the job if you do not act.",
+      "explanation": "Threats of losing an opportunity are used to rush decisions.",
+      "recommendedAction": "Do not act under pressure. Verify the offer through the official company website."
+    },
+    {
+      "id": "TSK-001",
+      "category": "task_scam",
+      "severity": "high",
+      "type": "pattern",
+      "trigger": "\\b(like|subscribe to|share|follow)\\b[^.]{0,30}\\b(videos?|youtube|channel|posts?|reels?|instagram|tiktok)\\b[^.]{0,80}\\b(earn|earning|commission|per (video|like|task)|paid)\\b",
+      "redFlag": "The job is to like or share videos for money.",
+      "explanation": "Paid 'like and earn' tasks are a classic fake job scheme that pays small amounts first and then asks for deposits.",
+      "recommendedAction": "Do not start any paid task that asks you to deposit or recharge money."
+    },
+    {
+      "id": "TSK-002",
+      "category": "task_scam",
+      "severity": "high",
+      "type": "pattern",
+      "trigger": "\\b(rate|review|rating)\\s+(hotels?|restaurants?|products?|apps?|places?|movies?)\\b[^.]{0,80}\\b(earn|commission|money|paid|payment|reward)\\b",
+      "redFlag": "The job is to rate hotels or products for money.",
+      "explanation": "Rating-for-money tasks are a common scam. Real employers do not pay candidates per rating.",
+      "recommendedAction": "Do not pay to unlock tasks or accept money-for-rating offers."
+    },
+    {
+      "id": "TSK-003",
+      "category": "task_scam",
+      "severity": "high",
+      "type": "pattern",
+      "trigger": "\\b(complete|finish|do)\\b[^.]{0,20}\\b(paid|daily|simple)?\\s*tasks?\\b[^.]{0,80}\\b(deposit|recharge|top[- ]?up|invest|pay|payment)\\b",
+      "redFlag": "Paid tasks require you to deposit or recharge money first.",
+      "explanation": "Task jobs that ask for deposits before you earn are a scam pattern.",
+      "recommendedAction": "Do not deposit or recharge any money to start tasks."
+    },
+    {
+      "id": "SEN-001",
+      "category": "sensitive_information",
+      "severity": "critical",
+      "type": "pattern",
+      "trigger": "\\b(share|send|provide|tell|give|enter|submit|forward|read out)\\b[^.]{0,40}\\b(otp|one[- ]time password|upi pin|atm pin|cvv|bank password|net ?banking password|debit card (number|details)|credit card (number|details)|card number|account password)\\b",
+      "suppressIf": "\\b(never|do not|don't|not)\\s+(share|send|give|tell|ask|provide|enter|forward)\\b",
+      "redFlag": "The message asks you to share an OTP, PIN, card or bank password.",
+      "explanation": "No genuine employer needs your OTP, PIN, card details or bank password.",
+      "recommendedAction": "Never share OTPs, PINs or bank details. If you already shared them, call your bank and 1930 immediately."
+    },
+    {
+      "id": "SEN-002",
+      "category": "sensitive_information",
+      "severity": "high",
+      "type": "pattern",
+      "trigger": "\\b(share|send|upload|provide|submit|attach)\\b[^.]{0,40}\\b(aadhaar|aadhar|pan card|pan number|pan details|pan copy|passport)\\b",
+      "suppressIf": "\\b(never|do not|don't|not)\\s+(share|send|give|upload|provide|submit)\\b",
+      "redFlag": "The message asks you to send identity documents such as Aadhaar or PAN before a verified process.",
+      "explanation": "Identity documents should be shared only through the company's official onboarding process after a verified offer, never in an early chat.",
+      "recommendedAction": "Do not send Aadhaar, PAN or passport copies in chat. Ask for the official onboarding portal."
+    },
+    {
+      "id": "DOC-001",
+      "category": "fake_offer_document",
+      "severity": "low",
+      "type": "pattern",
+      "trigger": "\\bdear (candidate|applicant|student|user|sir/madam|sir or madam)\\b",
+      "redFlag": "The message uses a generic greeting instead of your name.",
+      "explanation": "Generic greetings are common in mass-sent scam messages, but many genuine emails also use them.",
+      "recommendedAction": "Check whether the offer uses your name and the company's official domain."
+    },
+    {
+      "id": "DOC-002",
+      "category": "fake_offer_document",
+      "severity": "low",
+      "type": "pattern",
+      "trigger": "!{2,}|\\b(urgent|immediate)\\s+(joining|hiring|requirement|vacancy)\\b",
+      "redFlag": "The message uses excessive urgency or exclamation marks.",
+      "explanation": "Excessive excitement and urgent hiring language are often used in fake offers.",
+      "recommendedAction": "Read the offer calmly and verify the details independently."
+    },
+    {
+      "id": "DOC-003",
+      "category": "fake_offer_document",
+      "severity": "medium",
+      "type": "pattern",
+      "trigger": "\\bno\\s+(official\\s+)?(company\\s+)?(address|office address|website)\\b|\\baddress\\s+(will be|to be)\\s+(shared|given|disclosed)\\s+later\\b",
+      "redFlag": "The company address or website is missing or will be shared later.",
+      "explanation": "Genuine employers have a verifiable address and website. Missing details are a red flag.",
+      "recommendedAction": "Ask for the official company address and website, then verify them."
+    }
+  ]
+}
